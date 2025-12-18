@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>📸 بث مباشر (صور متجددة)</title>
+</head>
+<body>
+  <h1>📸 بث مباشر (صور متجددة)</h1>
+  <div id="gallery"></div>
+
+  <script>
+    function loadImages() {
+      fetch('/captures-list')
+        .then(res => res.json())
+        .then(data => {
+          const gallery = document.getElementById('gallery');
+          gallery.innerHTML = ''; // مسح الصور القديمة
+          data.slice(-5).forEach(filename => { // عرض آخر 5 صور فقط
+            const img = document.createElement('img');
+            img.src = `/captures/${filename}?t=${Date.now()}`; // منع التخزين المؤقت
+            img.width = 200;
+            gallery.appendChild(img);
+          });
+        });
+    }
+
+    setInterval(loadImages, 3000); // تحديث كل 3 ثواني
+  </script>
+</body>
+</html>
